@@ -1,0 +1,261 @@
+/* ================= RESET ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Netflix Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #000;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 68px;
+  padding: 0 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.85),
+    rgba(0, 0, 0, 0.35),
+    transparent
+  );
+  z-index: 100;
+}
+
+.logo {
+  width: 140px;
+  cursor: pointer;
+}
+
+/* SIGN IN BUTTON (ACCURATE NETFLIX STYLE) */
+.signin-btn {
+  background-color: #e50914;
+  color: #fff;
+  padding: 6px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 3px;
+  border: none;
+  cursor: pointer;
+  width: auto;
+  min-width: auto;
+  transition: background 0.25s ease;
+}
+
+.signin-btn:hover {
+  background-color: #f6121d;
+}
+
+/* ================= HERO ================= */
+.hero {
+  min-height: 100vh;
+  background: url("https://images.unsplash.com/photo-1524985069026-dd778a71c7b4")
+    center / cover no-repeat;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 68px;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.95),
+    rgba(0, 0, 0, 0.35),
+    rgba(0, 0, 0, 0.95)
+  );
+}
+
+/* ================= HERO CONTENT ================= */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 900px;
+  padding: 0 20px;
+  animation: fadeUp 1s ease forwards;
+}
+
+.hero-content h1 {
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 18px;
+}
+
+.hero-content h2 {
+  font-size: 1.6rem;
+  font-weight: 400;
+  margin-bottom: 22px;
+  opacity: 0.9;
+}
+
+.hero-content p {
+  font-size: 1.1rem;
+  margin-bottom: 28px;
+  color: #ccc;
+}
+
+/* ================= EMAIL BOX ================= */
+.email-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+.email-box input {
+  flex: 1;
+  padding: 18px;
+  border-radius: 3px;
+  border: none;
+  outline: none;
+  font-size: 16px;
+}
+
+.email-box button {
+  padding: 18px 30px;
+  background-color: #e50914;
+  border: none;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 3px;
+  transition: background 0.25s ease;
+}
+
+.email-box button:hover {
+  background-color: #f6121d;
+}
+
+/* ================= ROWS ================= */
+.rows {
+  padding: 40px 60px 80px;
+}
+
+.row {
+  margin-bottom: 45px;
+}
+
+.row h2 {
+  font-size: 1.45rem;
+  margin-bottom: 14px;
+  font-weight: 600;
+}
+
+/* POSTERS */
+.row-posters {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding-bottom: 12px;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.row-posters::-webkit-scrollbar {
+  display: none;
+}
+
+.row-posters img {
+  width: 210px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.row-posters img:hover {
+  transform: scale(1.18);
+  z-index: 5;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.8);
+}
+
+/* ================= ANIMATION ================= */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 1024px) {
+  .hero-content h1 {
+    font-size: 2.8rem;
+  }
+
+  .rows {
+    padding: 35px;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0 25px;
+  }
+
+  .hero-content h1 {
+    font-size: 2.3rem;
+  }
+
+  .email-box {
+    flex-direction: column;
+  }
+
+  .email-box input,
+  .email-box button {
+    width: 100%;
+  }
+
+  .signin-btn {
+    width: auto;
+    padding: 6px 14px;
+    font-size: 13px;
+  }
+
+  .rows {
+    padding: 25px;
+  }
+
+  .row-posters img {
+    width: 150px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-content h1 {
+    font-size: 1.9rem;
+  }
+
+  .hero-content h2 {
+    font-size: 1.1rem;
+  }
+
+  .email-box button {
+    font-size: 16px;
+    padding: 14px 20px;
+  }
+}

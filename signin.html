@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Netflix Sign In</title>
+
+    <!-- FAVICON -->
+    <link rel="icon" type="image/png" href="assets/favicon.png" />
+
+    <!-- SIGN IN STYLES -->
+    <link rel="stylesheet" href="signin.css" />
+  </head>
+
+  <body>
+    <!-- SIGN-IN ROUTE ROOT (IMPORTANT FOR SPA ROUTING) -->
+    <div class="signin-page">
+      <div class="signin-container">
+        <div class="signin-box">
+          <h1>Sign In</h1>
+
+          <form id="signinForm" novalidate>
+            <!-- EMAIL -->
+            <div class="input-group">
+              <input type="email" id="email" required />
+              <label>Email or phone number</label>
+            </div>
+
+            <!-- PASSWORD -->
+            <div class="input-group">
+              <input type="password" id="password" required />
+              <label>Password</label>
+            </div>
+
+            <!-- ERROR MESSAGE -->
+            <p class="error" id="errorMsg"></p>
+
+            <!-- SUBMIT -->
+            <button type="submit" id="signinBtn">Sign In</button>
+
+            <!-- OPTIONS -->
+            <div class="options">
+              <label>
+                <input type="checkbox" />
+                Remember me
+              </label>
+              <a href="#">Need help?</a>
+            </div>
+          </form>
+
+          <!-- SIGN UP LINK -->
+          <div class="signup">
+            <p>
+              New to Netflix?
+              <a href="#/signup">Sign up now.</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIGN IN LOGIC -->
+    <script src="signin.js"></script>
+
+    <!-- ROUTER -->
+    <script src="router.js"></script>
+  </body>
+</html>

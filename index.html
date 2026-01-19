@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Netflix</title>
+
+    <!-- FAVICON -->
+    <link rel="icon" href="assets/favicon.ico" type="image/x-icon" />
+
+    <!-- STYLES -->
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="signin.css" />
+  </head>
+
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <img
+        src="assets/logo.png"
+        class="logo"
+        alt="Netflix Logo"
+        onclick="navigate('/')"
+        style="cursor: pointer"
+      />
+      <button class="signin-btn" id="authBtn">Sign In</button>
+    </nav>
+
+    <!-- ROUTER VIEW -->
+    <main id="app"></main>
+
+    <!-- APP SCRIPT -->
+    <script>
+      const app = document.getElementById("app");
+      const authBtn = document.getElementById("authBtn");
+
+      /* ---------------- PAGES ---------------- */
+
+      function HomePage() {
+        return `
+          <header class="hero">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+              <h1>Unlimited movies, TV shows, and more</h1>
+              <h2>Watch anywhere. Cancel anytime.</h2>
+              <p>Ready to watch? Enter your email to create or restart your membership.</p>
+
+              <div class="email-box">
+                <input type="email" placeholder="Email address" />
+                <button>Get Started</button>
+              </div>
+            </div>
+          </header>
+
+          <section class="rows">
+            <div class="row">
+              <h2>Trending Now</h2>
+              <div class="row-posters">
+                <img src="assets/thumbnails/movie1.jpg" alt="Movie 1" />
+                <img src="assets/thumbnails/movie2.jpg" alt="Movie 2" />
+                <img src="assets/thumbnails/movie3.jpg" alt="Movie 3" />
+                <img src="assets/thumbnails/movie4.jpg" alt="Movie 4" />
+                <img src="assets/thumbnails/movie5.jpg" alt="Movie 5" />
+              </div>
+            </div>
+
+            <div class="row">
+              <h2>Top Rated</h2>
+              <div class="row-posters">
+                <img src="assets/thumbnails/movie2.jpg" alt="Movie 2" />
+                <img src="assets/thumbnails/movie3.jpg" alt="Movie 3" />
+                <img src="assets/thumbnails/movie4.jpg" alt="Movie 4" />
+                <img src="assets/thumbnails/movie5.jpg" alt="Movie 5" />
+                <img src="assets/thumbnails/movie1.jpg" alt="Movie 1" />
+              </div>
+            </div>
+          </section>
+        `;
+      }
+
+      function SignInPage() {
+        return `
+          <div class="signin-page">
+            <div class="signin-container">
+              <div class="signin-box">
+                <h1>Sign In</h1>
+                <form id="signinForm" novalidate>
+                  <div class="input-group">
+                    <input type="email" id="email" required />
+                    <label>Email or phone number</label>
+                  </div>
+
+                  <div class="input-group">
+                    <input type="password" id="password" required />
+                    <label>Password</label>
+                  </div>
+
+                  <p class="error" id="errorMsg"></p>
+
+                  <button type="submit" id="signinBtn">Sign In</button>
+
+                  <div class="options">
+                    <label>
+                      <input type="checkbox" />
+                      Remember me
+                    </label>
+                    <a href="#">Need help?</a>
+                  </div>
+                </form>
+
+                <div class="signup">
+                  <p>
+                    New to Netflix?
+                    <a href="#" onclick="navigate('/')">Sign up now.</a>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      /* ---------------- ROUTER ---------------- */
+
+      function navigate(path) {
+        history.pushState({}, "", path);
+        router();
+      }
+
+      function router() {
+        const user = JSON.parse(localStorage.getItem("netflixUser"));
+        const path = window.location.pathname;
+
+        // Navbar auth logic
+        if (user && user.loggedIn) {
+          authBtn.textContent = "Logout";
+          authBtn.onclick = () => {
+            localStorage.removeItem("netflixUser");
+            navigate("/");
+          };
+        } else {
+          authBtn.textContent = "Sign In";
+          authBtn.onclick = () => navigate("/signin");
+        }
+
+        // Routes
+        if (path === "/signin") {
+          app.innerHTML = SignInPage();
+          attachSigninLogic();
+        } else {
+          app.innerHTML = HomePage();
+        }
+      }
+
+      window.addEventListener("popstate", router);
+      router();
+
+      /* ---------------- SIGN-IN LOGIC ---------------- */
+
+      function attachSigninLogic() {
+        const form = document.getElementById("signinForm");
+        const errorMsg = document.getElementById("errorMsg");
+        const btn = document.getElementById("signinBtn");
+
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+
+          const email = document.getElementById("email").value.trim();
+          const password = document.getElementById("password").value.trim();
+
+          errorMsg.textContent = "";
+
+          if (!email || password.length < 6) {
+            errorMsg.textContent =
+              "Please enter a valid email and password (minimum 6 characters).";
+            return;
+          }
+
+          btn.textContent = "Signing In...";
+          btn.disabled = true;
+
+          setTimeout(() => {
+            localStorage.setItem(
+              "netflixUser",
+              JSON.stringify({ email, loggedIn: true }),
+            );
+            btn.textContent = "Sign In";
+            btn.disabled = false;
+            navigate("/");
+          }, 1200);
+        });
+      }
+    </script>
+  </body>
+</html>
